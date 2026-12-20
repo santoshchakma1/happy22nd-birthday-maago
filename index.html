@@ -1,1 +1,395 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday</title>
+  <!-- Warm, editorial & handwritten Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --paper: #fbf7f2;
+      --paper-card: #fffdf9;
+      --ink: #2c2421;
+      --ink-soft: #655751;
+      --rose: #b85c6b;
+      --rose-soft: #f1dfe2;
+      --border: #e6dbd0;
+      --shadow: 0 10px 28px rgba(44, 36, 33, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: "Lora", Georgia, serif;
+      line-height: 1.7;
+      padding: 24px 18px 80px;
+      background-image: radial-gradient(rgba(184, 92, 107, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Header / Hero */
+    header {
+      text-align: center;
+      padding: 56px 16px 40px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 48px;
+    }
+
+    .eyebrow {
+      font-family: "Caveat", cursive;
+      font-size: 1.5rem;
+      color: var(--rose);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      max-width: 520px;
+      margin: 0 auto;
+      color: var(--ink-soft);
+      font-style: italic;
+      font-size: 1.05rem;
+    }
+
+    /* Letter Section */
+    .letter {
+      max-width: 680px;
+      margin: 0 auto 60px;
+      background: var(--paper-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .letter h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 400;
+      font-size: 1.6rem;
+      margin-bottom: 16px;
+      color: var(--ink);
+    }
+
+    .letter p {
+      margin-bottom: 14px;
+      font-size: 1.02rem;
+    }
+
+    .signature {
+      font-family: "Caveat", cursive;
+      font-size: 1.9rem;
+      color: var(--rose);
+      margin-top: 18px;
+    }
+
+    /* Gallery */
+    .gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .gallery-header h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 400;
+      font-size: 1.85rem;
+    }
+
+    .gallery-header span {
+      font-family: "Caveat", cursive;
+      font-size: 1.35rem;
+      color: var(--ink-soft);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 28px;
+    }
+
+    .polaroid {
+      background: var(--paper-card);
+      border: 1px solid var(--border);
+      padding: 12px 12px 18px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .polaroid:nth-child(odd) {
+      transform: rotate(-1.1deg);
+    }
+
+    .polaroid:nth-child(even) {
+      transform: rotate(1deg);
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-4px);
+      box-shadow: 0 16px 34px rgba(44, 36, 33, 0.13);
+    }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+      background: #efe6dc;
+    }
+
+    .caption {
+      font-family: "Caveat", cursive;
+      font-size: 1.35rem;
+      color: var(--ink);
+      text-align: center;
+      margin-top: 12px;
+      line-height: 1.25;
+    }
+
+    /* Cake / Wish Button */
+    .wish-section {
+      text-align: center;
+      margin-top: 72px;
+      padding: 40px 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .candles {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      letter-spacing: 6px;
+      transition: opacity 0.4s ease;
+    }
+
+    .wish-btn {
+      background: var(--ink);
+      color: var(--paper-card);
+      border: none;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-family: "Lora", Georgia, serif;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .wish-btn:hover {
+      background: var(--rose);
+      transform: translateY(-1px);
+    }
+
+    .wish-msg {
+      margin-top: 16px;
+      font-family: "Caveat", cursive;
+      font-size: 1.65rem;
+      color: var(--rose);
+      min-height: 2rem;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 22, 20, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: min(92vw, 820px);
+      max-height: 76vh;
+      object-fit: contain;
+      border: 6px solid var(--paper-card);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .lightbox-caption {
+      font-family: "Caveat", cursive;
+      color: #f8eee6;
+      font-size: 1.6rem;
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      background: transparent;
+      border: none;
+      color: #f8eee6;
+      font-size: 2rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+    }
+
+    @media (max-width: 600px) {
+      .letter {
+        padding: 26px 20px;
+      }
+      .grid {
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">December 20, 2026</div>
+      <h1>Happy Birthday, Love</h1>
+      <p class="subtitle">
+        A quiet little corner of the internet to keep our favorite moments in one place.
+      </p>
+    </header>
+
+    <section class="letter">
+      <h2>A small note for you</h2>
+      <p>
+        I wanted to give you something simple that lasts a bit longer than cake and
+        candles. Every photo below reminds me of how easy it is to laugh when you are
+        around.
+      </p>
+      <p>
+        Thank you for being so warm, patient, and genuinely yourself. I hope this year
+        brings you calm mornings, good food, and everything you have been quietly
+        working toward.
+      </p>
+      <div class="signature">— Always yours, Santosh</div>
+    </section>
+
+    <section>
+      <div class="gallery-header">
+        <h2>Our Photos</h2>
+        <span>tap any picture to view</span>
+      </div>
+      <div class="grid" id="gallery"></div>
+    </section>
+
+    <section class="wish-section">
+      <div class="candles" id="candles">🕯️ 🕯️ 🕯️</div>
+      <button class="wish-btn" id="wishBtn">Make a wish & blow out candles</button>
+      <div class="wish-msg" id="wishMsg"></div>
+    </section>
+
+    <footer>Made just for you.</footer>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="close-btn" id="closeBtn" aria-label="Close">&times;</button>
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <script>
+    // Put your images inside an "images/" folder in your GitHub repo
+    // and update the file names & captions below.
+    const PHOTOS = [
+      { src: "images/photo1.jpg", caption: "Cake & candles" },
+      { src: "images/photo2.jpg", caption: "My favorite smile" },
+      { src: "images/photo3.jpg", caption: "One of our best evenings" },
+      { src: "images/photo4.jpg", caption: "Keeping this one forever" }
+    ];
+
+    const gallery = document.getElementById("gallery");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const closeBtn = document.getElementById("closeBtn");
+
+    PHOTOS.forEach((photo) => {
+      const card = document.createElement("figure");
+      card.className = "polaroid";
+      card.innerHTML = `
+        <img src="${photo.src}" alt="${photo.caption}" loading="lazy" />
+        <figcaption class="caption">${photo.caption}</figcaption>
+      `;
+      card.addEventListener("click", () => {
+        lightboxImg.src = photo.src;
+        lightboxImg.alt = photo.caption;
+        lightboxCaption.textContent = photo.caption;
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+      });
+      gallery.appendChild(card);
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+    }
+
+    closeBtn.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    const wishBtn = document.getElementById("wishBtn");
+    const candles = document.getElementById("candles");
+    const wishMsg = document.getElementById("wishMsg");
+    let blownOut = false;
+
+    wishBtn.addEventListener("click", () => {
+      if (!blownOut) {
+        candles.textContent = "✨ 💨 ✨";
+        wishMsg.textContent = "Hope every single wish comes true.";
+        wishBtn.textContent = "Light them again";
+        blownOut = true;
+      } else {
+        candles.textContent = "🕯️ 🕯️ 🕯️";
+        wishMsg.textContent = "";
+        wishBtn.textContent = "Make a wish & blow out candles";
+        blownOut = false;
+      }
+    });
+  </script>
+</body>
+</html>
